@@ -14,6 +14,8 @@ We obtained our data by downloading our data directly from the following data so
 - sc_parcels.geojson: https://data.sccgov.org/dataset/Parcels/h53q-4i8r (County of Santa Clara Open Data Portal)
 - sc_future_resParcels.xlsx: https://housing.abag.ca.gov/data (MTC Bay Area Housing and Land Use Viewer)
 - avg_transit_speeds_by_route_tod.csv: https://data.ca.gov/@caltrans/average-transit-speeds-by-route (California Open Data Portal)
+- ACSDT5Y2024.B01003-Data.csv: https://data.census.gov/table/ACSDT5Y2024.B01003?q=Population+Total&g=050XX00US06075$1500000,06085$1500000
+-   Filtered to block groups within San Francisco County and Santa Clara County for ACS 2024 5-Year Detailed Estimates for Table B01003
 
 # Python Packages Used:
 - geopandas
