@@ -5,3 +5,7 @@ contextily
 lonboard
 palettable
 numpy
+folium
+branca
+jinja2
+IPython
