@@ -27,5 +27,3 @@ We obtained our data by downloading our data directly from the following data so
 - numpy
 - folium
 - branca
-- jinja2
-- IPython
