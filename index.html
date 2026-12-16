@@ -760,32 +760,135 @@
       </div>
     </section>
         
-    <!-- HOUSING CAPACITY METRIC -->
+        <!-- HOUSING CAPACITY METRIC -->
 
     <section id="housing-capacity">
       <div class="section-label">Housing Capacity Metric</div>
-      <h2>How Much Housing Could Be Added?</h2>
+      <h2>How much more housing could SB 79 allow?</h2>
 
       <p class="intro">
-        INTRO: One or two sentences on what this metric measures and why it
-        matters for TOD.
+        This metric estimates how many additional homes each parcel inside
+        an SB 79 transit zone could hold under Tier 1 and Tier 2 rules,
+        compared with what its current zoning allows. Parcels that could
+        gain the most housing score highest.
       </p>
 
-      <div class="three-column">
-        <div class="card">
-          <div class="card-number">STEP 01</div>
-          <h3>STEP TITLE</h3>
-          <p>Describe how the data was cleaned.</p>
+      <!-- DATA CLEANING -->
+      <h3 style="margin-top: 30px;">Data Cleaning</h3>
+
+      <p>
+        We combined two sources: the MTC data on SB 79 planned zoning parcels
+        and the ABAG Housing Element Sites for 2023–2031. The housing site
+        data had no geographic information, so we had to get locations by
+        joining it to parcel data.
+      </p>
+
+      <div class="card">
+        <ul class="data-list">
+          <li>
+            <strong>Restricted the SB 79 zones to our two counties.</strong>
+            We merged all San Francisco parcels into one boundary, and did the
+            same for Santa Clara County, then kept only the SB 79 zones inside
+            them. The zone count dropped from 665 to 335 in San Francisco and
+            from 665 to 157 in Santa Clara County.
+          </li>
+          <li>
+            <strong>Flagged parcels that could be redeveloped.</strong>
+            We listed the land-use categories that could plausibly be
+            redeveloped (<code>potentialRedev</code> for San Francisco,
+            <code>redev_uses</code> for Santa Clara) and added a true/false
+            column marking parcels whose land use is on that list.
+          </li>
+          <li>
+            <strong>Standardized parcel identifiers.</strong>
+            We wrote a function to clean <code>blklot</code> (a unit),
+            <code>mapblklot</code> (a building footprint) and APN (a parcel)
+            so the datasets could be joined. In Santa Clara County the APNs
+            were renamed <code>blklot_clean</code> so the same process could
+            be used for both counties.
+          </li>
+          <li>
+            <strong>Joined zoning records to parcel geometry.</strong>
+            In San Francisco we joined on <code>blklot</code> first, then
+            joined the remaining unmatched parcels on <code>mapblklot</code>,
+            and combined the two results into one dataset that could be mapped.
+          </li>
+          <li>
+            <strong>Estimated current capacity and separated existing from
+            possible housing.</strong> We multiplied each parcel's acreage by
+            the maximum dwelling units per acre (DUA) in its zone to get
+            <code>estimated_parcel_capacity</code>. We then split the
+            TOD parcels into those with existing housing and vacant parcels
+            where housing could be added.
+          </li>
+        </ul>
+      </div>
+
+      <!-- METHODOLOGY -->
+      <h3 style="margin-top: 36px;">Methodology</h3>
+
+      <p>
+        With the cleaned data, we calculated what each parcel could hold
+        under SB 79 and scored the potential gain.
+      </p>
+
+      <div class="formula">
+        <strong>Tier capacity (units)</strong> = acres × 43,560 × FAR ÷ 1,225 sq ft per unit<br>
+        <strong>Net gain</strong> = tier capacity − estimated current capacity
+      </div>
+
+      <div class="method-list">
+        <div class="method-item">
+          <div class="method-number">01</div>
+          <div>
+            <h3>Combine the counties and check the data</h3>
+            <p>
+              We labeled each parcel with its county, matched the coordinate
+              systems, and merged both counties into one dataset. We made sure
+              the acres and DUA columns were numeric and checked for edge cases
+              before calculating capacity.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <div class="card-number">STEP 02</div>
-          <h3>STEP TITLE</h3>
-          <p>Describe how capacity was calculated.</p>
+
+        <div class="method-item">
+          <div class="method-number">02</div>
+          <div>
+            <h3>Calculate SB 79 capacity for each tier</h3>
+            <p>
+              For Tier 1 and Tier 2 we used the medium zone's DUA and floor
+              area ratio (FAR), and assumed an average unit size of 1,225
+              square feet. For each tier, we calculated total capacity, net
+              gain, positive gain (net gain with negative values set to zero),
+              gain per acre, and positive gain per acre.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <div class="card-number">STEP 03</div>
-          <h3>STEP TITLE</h3>
-          <p>Describe how it was converted into a score.</p>
+
+        <div class="method-item">
+          <div class="method-number">03</div>
+          <div>
+            <h3>Rank parcels by percentile</h3>
+            <p>
+              We removed missing, zero and negative values, then converted
+              each tier's positive gain and positive gain per acre into
+              percentiles, so parcels are compared with other parcels that
+              gain housing.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">04</div>
+          <div>
+            <h3>Combine into one score per tier</h3>
+            <p>
+              We weighted total gain and gain per acre equally: each tier's
+              score is 0.5 × the gain percentile plus 0.5 × the gain-per-acre
+              percentile. Finally, we kept only the columns we needed to
+              reduce the size of the final dataset.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -817,7 +920,12 @@
       </div>
 
       <div class="note">
-        <strong>Limitations:</strong> LIMITATIONS of this metric (data gaps, assumptions).
+        <strong>Limitations:</strong> Our analysis depends on the
+        availability and consistency of parcel, housing and transit data
+        across both counties. Differences in data coverage, particularly for
+        planned housing sites in Santa Clara County, may affect the
+        comparison. Housing capacity does not guarantee that new housing
+        will be built. It only shows where building could be allowed.
       </div>
     </section>
     
