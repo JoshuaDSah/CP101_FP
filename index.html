@@ -729,11 +729,13 @@
 
         <div class="card">
           <div class="card-number">METRIC 03</div>
-          <h3>Proximity to other stations</h3>
+          <h3>Transit route density</h3>
           <p>
-            How close each station is to other stations in the network.
+            How many transit routes serve each census block group and
+            TOD zone, relative to its size and population, and how that
+            differs by transit mode.
           </p>
-          <p><a href="#proximity">See the proximity analysis →</a></p>
+          <p><a href="#proximity">See the route density analysis →</a></p>
         </div>
       </div>
 
@@ -1135,144 +1137,207 @@
       </div>
     </section>
 
-    <!-- PROXIMITY TO OTHER STATIONS METRIC -->
+        <!-- TRANSIT ROUTE DENSITY METRIC -->
 
-    <section id="proximity">
-      <div class="section-label">Proximity Metric</div>
-      <h2>How Close Are Stations to Each Other?</h2>
+    <section id="route-density">
+      <div class="section-label">Transit Route Density Metric</div>
+      <h2>Where Does Transit Infrastructure Already Exist?</h2>
 
       <p class="intro">
-        INTRO: One or two sentences on what this metric measures and why it
-        matters for TOD.
+        This metric measures how many transit routes serve each census block
+        group and each SB 79 TOD zone, relative to its size and its
+        population. It shows where transit infrastructure already exists
+        and how that differs between heavy rail, light rail, and bus.
       </p>
 
-      <div class="three-column">
-        <div class="card">
-          <div class="card-number">STEP 01</div>
-          <h3>STEP TITLE</h3>
-          <p>Describe how the data was cleaned.</p>
-        </div>
-        <div class="card">
-          <div class="card-number">STEP 02</div>
-          <h3>STEP TITLE</h3>
-          <p>Describe how proximity was measured.</p>
-        </div>
-        <div class="card">
-          <div class="card-number">STEP 03</div>
-          <h3>STEP TITLE</h3>
-          <p>Describe how it was converted into a score.</p>
-        </div>
+      <!-- DATA CLEANING -->
+      <h3 style="margin-top: 30px;">Data Cleaning</h3>
+
+      <p>
+        We combined four datasets: California public transit routes, census
+        block group shapefiles, SB 79 TOD zones, and ACS 5-Year population
+        estimates. For all of them, we standardized column names and
+        converted columns with mismatched data types to the correct type.
+      </p>
+
+      <div class="card">
+        <ul class="data-list">
+          <li>
+            <strong>Filtered transit routes to our counties.</strong>
+            Using a spatial join, we kept only routes that intersect San
+            Francisco or Santa Clara County. This removed 4,048 routes from
+            the original 4,549.
+          </li>
+          <li>
+            <strong>Filtered census block groups.</strong>
+            We reduced the California block group shapefile to San Francisco
+            and Santa Clara Counties, dropping 23,753 of 25,607 block groups.
+            We also removed 2 block groups that contain only water.
+          </li>
+          <li>
+            <strong>Filtered TOD zones.</strong>
+            We kept zones that intersect either county, dropping 173 of the
+            665 TOD zones.
+          </li>
+          <li>
+            <strong>Added population data.</strong>
+            To normalize route density by population, we used ACS 5-Year
+            Population Estimates for block groups in both counties. The same
+            2 water-only block groups were dropped from this data.
+          </li>
+          <li>
+            <strong>Identified block groups outside TOD zones.</strong>
+            To see whether transit-dense areas are already inside TOD zones,
+            we used a spatial join to exclude block groups that intersect
+            a TOD zone, dropping 216 of the 1,854 block groups.
+          </li>
+        </ul>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="number">XX</div>
-          <p>STAT DESCRIPTION for San Francisco.</p>
+      <!-- METHODOLOGY -->
+      <h3 style="margin-top: 36px;">Methodology</h3>
+
+      <p>
+        We calculated transit route density by census block group and by TOD
+        zone to see where transit infrastructure currently exists across our
+        two counties and how it differs by transit mode.
+      </p>
+
+      <div class="formula">
+        <strong>Route density</strong> = number of intersecting routes ÷ area (square miles)<br>
+        <strong>Population-normalized density</strong> = number of intersecting routes ÷ population (per 1,000 residents)
+      </div>
+
+      <div class="method-list">
+        <div class="method-item">
+          <div class="method-number">01</div>
+          <div>
+            <h3>Route density by census block group</h3>
+            <p>
+              We spatially joined transit routes to block groups, counted the
+              routes that intersect each one, and divided by its area in
+              square miles. This produced 13,535 matching records.
+            </p>
+          </div>
         </div>
-        <div class="stat-card">
-          <div class="number">XX</div>
-          <p>STAT DESCRIPTION for Santa Clara County.</p>
+
+        <div class="method-item">
+          <div class="method-number">02</div>
+          <div>
+            <h3>Route density by TOD zone</h3>
+            <p>
+              We repeated the join and calculation for each TOD zone
+              (7,165 matching records). This gives a baseline for the
+              transit infrastructure in existing TOD zones to compare with
+              our recommended areas.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">03</div>
+          <div>
+            <h3>Normalize by population</h3>
+            <p>
+              We divided the number of routes by the population of each
+              block group or TOD zone, joining the population data to the
+              block groups on their unique GEOID. This shows how many routes
+              are available relative to the number of people they serve,
+              and accounts for the difference between urban San Francisco
+              and suburban Santa Clara County. We checked the join by
+              confirming that the block groups matched the ACS data
+              (1,852 matching records).
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">04</div>
+          <div>
+            <h3>Break density down by transit mode</h3>
+            <p>
+              We counted routes and divided by area separately for heavy rail
+              (subway/metro and rail), light rail, and bus (buses and
+              trolleybuses), the major modes in SB 79. This shows how the
+              mix of transit differs across each area and where a type of
+              transit is missing.
+            </p>
+          </div>
         </div>
       </div>
 
       <div class="visualization">
-        <h3>Figure 1 · FIGURE TITLE</h3>
-        <div class="chart-placeholder">
-          <p>Image or chart goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
-        </div>
-        <p class="visualization-caption">CAPTION: What does this figure show?</p>
+        <h3>Figure 1 · Raw vs. population-normalized route density</h3>
+        <img src="visualizations/route_density_pop_normalized.png"
+             alt="Box plots comparing raw and population-normalized transit route density in TOD zones for each county and tier">
+        <p class="visualization-caption">
+          Distribution of raw and population-normalized route density in TOD
+          zones for each county and tier combination.
+        </p>
+        <p class="visualization-caption">
+          <strong>Why this matters:</strong> Raw route density (routes per
+          square mile) measures how concentrated routes are across space,
+          while routes per 1,000 residents shows how many routes are
+          available relative to the population a zone currently serves.
+          Comparing the two shows which county and tier combinations have low
+          population-normalized density and could support further transit
+          investment. We will use this in our final suitability
+          recommendations.
+        </p>
       </div>
 
       <div class="visualization">
-        <h3>Figure 2 · FIGURE TITLE</h3>
-        <div class="map-placeholder">
-          <p>Map goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
-        </div>
-        <p class="visualization-caption">CAPTION: What does this map show?</p>
+        <h3>Figure 2 · Route density by transit mode</h3>
+        <img src="visualizations/transit_mode_route_density.png"
+             alt="Bar charts of transit route density by mode (heavy rail, light rail, bus) for each county and tier">
+        <p class="visualization-caption">
+          Transit route density for each county and tier combination by
+          transit mode: heavy rail, light rail, and bus.
+        </p>
+        <p class="visualization-caption">
+          <strong>Why this matters:</strong> The bars show which types of
+          transit are available to support residents as planned housing
+          increases, and whether each county relies on heavy rail, light
+          rail, or buses. This reveals which county and tier combinations
+          could benefit from a particular type of transit investment, which
+          will feed into our suitability recommendations.
+        </p>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 3 · Interactive route density map</h3>
+        <iframe class="map-frame"
+                src="visualizations/interactive_route_density_map.html"
+                title="Interactive map of transit route density by census block group and TOD zone"
+                loading="lazy"></iframe>
+        <p class="visualization-caption">
+          The interactive map shows combinations of raw and
+          population-normalized route density, broken down by transit mode,
+          for census block groups and TOD zones.
+          <a href="visualizations/interactive_route_density_map.html" target="_blank" rel="noopener">Open in a new tab</a>.
+        </p>
+        <p class="visualization-caption">
+          <strong>Why this matters:</strong> The map shows where transit
+          infrastructure currently exists in San Francisco and Santa Clara
+          Counties by mode, so readers can explore where there may be
+          opportunities to increase transit investment.
+        </p>
       </div>
 
       <div class="note">
-        <strong>Limitations:</strong> LIMITATIONS of this metric (data gaps, assumptions).
-      </div>
-    </section>
-
-    <!-- FINDINGS -->
-
-    <section id="findings" class="findings">
-      <div class="section-label">Findings</div>
-      <h2>What we found</h2>
-
-      <p>
-        Our preliminary results show differences in housing development
-        capacity and transit route density between the two counties.
-        These findings provide a starting point for identifying where
-        future TOD may have the greatest potential.
-      </p>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="number">85,711</div>
-          <p>
-            Planned housing sites identified in San Francisco County.
-          </p>
-        </div>
-
-        <div class="stat-card">
-          <div class="number">555</div>
-          <p>
-            Planned housing sites identified in Santa Clara County.
-          </p>
-        </div>
-
-        <div class="stat-card">
-          <div class="number">123.3</div>
-          <p>
-            Preliminary median transit route density in San Francisco.
-          </p>
-        </div>
-
-        <div class="stat-card">
-          <div class="number">18.9</div>
-          <p>
-            Preliminary median transit route density in Santa Clara County.
-          </p>
-        </div>
-      </div>
-
-      <div class="note">
-        <strong>Data limitation:</strong> The large difference in planned
-        housing sites may partly reflect missing or incomplete planning
-        data for Santa Clara County. These counts should not be interpreted
-        as a direct comparison of total housing capacity until data coverage
-        has been further checked.
-      </div>
-
-      <h3 style="margin-top: 40px;">Comparing the results</h3>
-
-      <p>
-        We will use the charts below to compare housing capacity and transit
-        accessibility across the two counties. The final analysis will also
-        examine differences between SB 79 zones and areas outside those zones.
-      </p>
-
-      <div class="visualization">
-        <h3>Chart 1 · Housing Development Capacity</h3>
-        <div class="chart-placeholder">
-          <p>
-            Housing comparison chart will appear here.<br>
-            Replace this placeholder with your generated chart HTML.
-          </p>
-        </div>
-      </div>
-
-      <div class="visualization">
-        <h3>Chart 2 · Transit Route Density</h3>
-        <div class="chart-placeholder">
-          <p>
-            Transit route density chart will appear here.<br>
-            Replace this placeholder with your generated chart HTML.
-          </p>
-        </div>
+        <strong>Limitations:</strong> Transit route density does not capture
+        every aspect of transit accessibility. A high number of routes does
+        not necessarily mean that service is frequent, fast, or
+        well-connected, which is why we also consider service speed in the
+        transit reach metric. The route dataset also has no ridership
+        capacity, no physical accessibility, and no financial accessibility
+        information for each route, so it does not account for the barriers
+        residents may face to ride. Dividing by total population treats every
+        resident equally, so it can miss residents who depend on transit,
+        residents with disabilities, and other marginalized communities. Route
+        density should be read as the level of existing transit infrastructure
+        in each block group or TOD zone, not as a measure of how accessible
+        or how full the routes are.
       </div>
     </section>
 
