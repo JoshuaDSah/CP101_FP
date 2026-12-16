@@ -33,3 +33,4 @@ We obtained our data by downloading our data directly from the following data so
 - IPython
 - seaborn
 - re
+- scipy
