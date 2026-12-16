@@ -31,3 +31,5 @@ We obtained our data by downloading our data directly from the following data so
 - folium
 - branca
 - IPython
+- seaborn
+- regex
