@@ -19,6 +19,7 @@ We obtained our data by downloading our data directly from the following data so
 - avg_transit_speeds_by_route_tod.csv: https://data.ca.gov/@caltrans/average-transit-speeds-by-route (California Open Data Portal)
 - ACSDT5Y2024.B01003-Data.csv: https://data.census.gov/table/ACSDT5Y2024.B01003?q=Population+Total&g=050XX00US06075$1500000,06085$1500000 (US Census Bureau)
     - Filtered to block groups within San Francisco County and Santa Clara County for ACS 2024 5-Year Detailed Estimates for Table B01003
+- cb_2023_us_county_500k shapefile: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_500k.zip (US Census Bureau)
 
 # Python Packages Used:
 - geopandas
