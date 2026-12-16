@@ -495,7 +495,8 @@
     <div class="nav-links">
       <a href="#overview">Overview</a>
       <a href="#data">Data & Methods</a>
-      <a href="#maps">Interactive Maps</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#suitability analysis">Suitability Analysis</a>
       <a href="#findings">Findings</a>
       <a href="#recommendations">Recommendations</a>
       <a href="#reproducibility">Reproducibility</a>
@@ -716,64 +717,70 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE MAPS -->
+       <!-- METRICS OVERVIEW -->
 
-    <section id="maps">
-      <div class="section-label">Interactive Maps</div>
-      <h2>Exploring TOD Opportunities Geographically</h2>
+    <section id="metrics">
+      <div class="section-label">Metrics</div>
+      <h2>Measuring Suitability for Future TOD</h2>
 
-      <p>
-        The maps below show the geographic patterns behind our analysis.
-        They allow us to compare housing development opportunities,
-        transit access, and SB 79 zones across the two counties.
+      <p class="intro">
+        To decide where future transit-oriented development should be
+        prioritized, we scored each location using three metrics. Together,
+        they capture how much housing could be added, how well a stop
+        connects riders to the region, and how stops relate to one another.
       </p>
 
-      <div class="visualization">
-        <h3>Map 1 · San Francisco County</h3>
-        <p>
-          Explore planned housing sites, SB 79 zones, and transit
-          accessibility throughout San Francisco County.
-        </p>
+      <div class="three-column">
+        <div class="card">
+          <div class="card-number">METRIC 01</div>
+          <h3>Housing capacity</h3>
+          <p>
+            The possible increase in housing capacity within SB 79
+            transit-oriented development zones.
+          </p>
+        </div>
 
-        <iframe
-          class="map-frame"
-          src="maps/sf_tod_map.html"
-          title="Interactive map of San Francisco County TOD opportunities"
-          loading="lazy">
-        </iframe>
+        <div class="card">
+          <div class="card-number">METRIC 02</div>
+          <h3>Transit reach</h3>
+          <p>
+            How many miles a rider can travel from each stop in a fixed
+            amount of time, based on average transit speeds.
+          </p>
+          <p><a href="#transit-reach">See the transit reach analysis →</a></p>
+        </div>
 
-        <p class="visualization-caption">
-          Interactive map of housing capacity and transit accessibility
-          in San Francisco County.
-        </p>
+        <div class="card">
+          <div class="card-number">METRIC 03</div>
+          <h3>Proximity to other stations</h3>
+          <p>
+            How close each station is to other stations in the network.
+          </p>
+        </div>
       </div>
 
-      <div class="visualization">
-        <h3>Map 2 · Santa Clara County</h3>
-        <p>
-          Explore planned housing sites, SB 79 zones, and transit
-          accessibility throughout Santa Clara County.
-        </p>
+      <h3 style="margin-top: 36px;">How each metric is scored</h3>
 
-        <iframe
-          class="map-frame"
-          src="maps/santa_clara_tod_map.html"
-          title="Interactive map of Santa Clara County TOD opportunities"
-          loading="lazy">
-        </iframe>
+      <p>
+        We applied the same process to every metric so the scores can be
+        compared and combined:
+      </p>
 
-        <p class="visualization-caption">
-          Interactive map of housing capacity and transit accessibility
-          in Santa Clara County.
-        </p>
-      </div>
+      <ul class="data-list">
+        <li>Fit a normal curve to the data for each metric.</li>
+        <li>Found percentile breakdowns from that curve.</li>
+        <li>Assigned each location a weight score based on its percentile.</li>
+        <li>Repeated the process separately for San Francisco County and Santa Clara County.</li>
+        <li>Compared average scores across the two counties and combined the three scores into a suitability map.</li>
+      </ul>
 
       <div class="note">
-        Use the map controls to explore the different layers and geographic
-        patterns. The maps are embedded directly from the project's repository.
+        <strong>How the metrics fit together:</strong> A location needs
+        strong scores on all three metrics to be a good candidate for
+        future TOD. The suitability map we use for policy recommendations
+        combines them.
       </div>
     </section>
-
         <!-- TRANSIT REACH METRIC -->
 
     <section id="transit-reach">
