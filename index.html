@@ -263,6 +263,8 @@
     .note p:last-child { margin-bottom: 0; }
 
     /* INTERACTIVE MAPS AND CHARTS */
+    <a href="#transit-reach">Transit Reach</a>
+    
     .visualization {
       background: white;
       border: 1px solid var(--border);
@@ -735,6 +737,88 @@
       <div class="note">
         Use the map controls to explore the different layers and geographic
         patterns. The maps are embedded directly from the project's repository.
+      </div>
+    </section>
+
+        <!-- TRANSIT REACH METRIC -->
+
+    <section id="transit-reach">
+      <div class="section-label">Transit Reach Metric</div>
+      <h2>How far does each stop take you?</h2>
+
+      <p class="intro">
+        One of our three suitability measures is transit "reach": how many
+        miles a rider can travel from a stop in a fixed amount of time. A
+        stop on a fast line connects people to far more of the region than
+        a stop on a slow one, even if both have the same number of routes.
+      </p>
+
+      <div class="formula">
+        <strong>Reach (miles)</strong> = average transit speed (mph) × 15 minutes ÷ 60
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 1 · Distribution of transit reach</h3>
+        <img src="visualizations/reach_distribution.png"
+             alt="Histograms of station transit reach in San Francisco and Santa Clara counties with fitted normal curves and dashed percentile cut-off lines">
+        <p class="visualization-caption">
+          Transit reach per station in each county, with the fitted normal
+          curve. Dashed lines mark the 20th, 40th, 60th, and 80th percentile
+          cut-offs used to turn reach into a 0–1 score. Scores are calculated
+          separately for each county.
+        </p>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 2 · Reach percentile by station</h3>
+        <div class="figure-pair">
+          <img src="visualizations/percentile_map_sf.png"
+               alt="Map of San Francisco stations colored by transit reach percentile">
+          <img src="visualizations/percentile_map_sc.png"
+               alt="Map of Santa Clara County stations colored by transit reach percentile">
+        </div>
+        <p class="visualization-caption">
+          Each circle is one station. Green and larger circles indicate
+          stronger reach. Percentiles are calculated within each county, so
+          colors compare a station with others in the same county, not
+          across the two counties.
+        </p>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 3 · Reach by county and transit agency</h3>
+        <img src="visualizations/reach_by_county_agency.png"
+             alt="Boxplots of station transit reach by county and by transit agency">
+        <p class="visualization-caption">
+          Station reach grouped by county and by operating agency (n is the
+          number of stations). Differences between agencies help explain the
+          patterns in the maps above, since reach depends on the speed of the
+          service at each stop.
+        </p>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 4 · Reach and SB 79 tier</h3>
+        <img src="visualizations/reach_vs_tier.png"
+             alt="Scatter plot of station transit reach by MTC TOD tier, colored by county">
+        <p class="visualization-caption">
+          Transit reach for stations in Tier 1 and Tier 2 of the MTC TOD
+          dataset. High-reach stations in Tier 2, or low-reach stations in
+          Tier 1, are places to look at more closely for added housing
+          capacity or transit improvements. Tiers shown are from the MTC
+          dataset and are not a determination of official SB 79 eligibility.
+        </p>
+      </div>
+
+      <div class="note">
+        <strong>Limitations:</strong> Reach measures how far a rider can
+        travel, not how often service arrives, because the speed data has no
+        frequency information. BART speeds are an assumption, and Caltrain
+        and Valley Link use agency-level values. The stops data covers only
+        stops already identified as TOD stops, so this metric scores existing
+        TOD stops rather than every stop in each county. The reach score is
+        combined with housing capacity and proximity to other stations to
+        build the final suitability map.
       </div>
     </section>
 
