@@ -691,93 +691,7 @@
       </div>
     </section>
 
-    <!-- METHODS -->
-
-    <section id="methods">
-      <div class="section-label">Methods</div>
-      <h2>How We Conducted the Analysis</h2>
-
-      <p>
-        We combined multiple datasets through data cleaning and spatial
-        analysis to evaluate where housing capacity and transit accessibility
-        overlap. Our workflow includes the following steps.
-      </p>
-
-      <div class="two-column">
-        <div class="card">
-          <div class="card-number">STEP 01</div>
-          <h3>Clean and standardize parcel data</h3>
-          <p>
-            We cleaned parcel and housing datasets, standardized parcel
-            identifiers such as APN, BLKLOT, and MAPBLKLOT, and matched
-            records across datasets. We also filtered the data to focus
-            on residential and mixed-use parcels.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-number">STEP 02</div>
-          <h3>Identify housing development capacity</h3>
-          <p>
-            We connected planned housing sites to parcel locations and
-            examined where future housing development may be possible.
-            We also considered potential changes in housing capacity
-            under SB 79.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-number">STEP 03</div>
-          <h3>Connect parcels to SB 79 zones</h3>
-          <p>
-            Using spatial joins, we identified parcels located within
-            SB 79 transit zones and compared them with parcels outside
-            those areas.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-number">STEP 04</div>
-          <h3>Measure transit route density</h3>
-          <p>
-            We spatially joined transit routes with census block groups
-            and SB 79 zones. Route density was calculated as the number
-            of intersecting routes divided by the geographic area
-            in square miles.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-number">STEP 05</div>
-          <h3>Evaluate transit accessibility</h3>
-          <p>
-            Beyond route density, we examined transit speed, service
-            frequency, and connectivity between stops. These measures
-            helped distinguish areas with many routes from areas with
-            more useful and accessible transit service.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-number">STEP 06</div>
-          <h3>Compare and identify opportunities</h3>
-          <p>
-            We compared housing capacity and transit accessibility to
-            identify areas that may be suitable for future TOD, as well
-            as areas where transit investment could help support
-            additional development.
-          </p>
-        </div>
-      </div>
-
-      <div class="note">
-        <strong>Important distinction:</strong> Our analysis uses housing
-        capacity and transit accessibility to identify potential
-        development opportunities. Official SB 79 Tier 1 and Tier 2
-        eligibility depends on the legislation's specific transit-service
-        requirements, not route density or station type alone.
-      </div>
-    </section>
+    
 
        <!-- METRICS OVERVIEW -->
 
@@ -786,10 +700,10 @@
       <h2>Measuring Suitability for Future TOD</h2>
 
       <p class="intro">
-        To decide where future transit-oriented development should be
-        prioritized, we scored each location using three metrics. Together,
-        they capture how much housing could be added, how well a stop
-        connects riders to the region, and how stops relate to one another.
+        We examined three measures of how suitable a location is for future
+        transit-oriented development: housing capacity, transit reach, and
+        proximity to other stations. Each metric uses its own data and
+        method.
       </p>
 
       <div class="three-column">
@@ -850,7 +764,7 @@
 
     <section id="housing-capacity">
       <div class="section-label">Housing Capacity Metric</div>
-      <h2>How much housing could be added?</h2>
+      <h2>How Much Housing Could Be Added?</h2>
 
       <p class="intro">
         INTRO: One or two sentences on what this metric measures and why it
@@ -921,8 +835,74 @@
         a stop on a slow one, even if both have the same number of routes.
       </p>
 
-      <div class="formula">
+            <div class="formula">
         <strong>Reach (miles)</strong> = average transit speed (mph) × 15 minutes ÷ 60
+      </div>
+
+      <h3 style="margin-top: 30px;">Methodology</h3>
+
+      <div class="method-list">
+        <div class="method-item">
+          <div class="method-number">01</div>
+          <div>
+            <h3>Clean the stop data</h3>
+            <p>
+              We started from the MTC TOD stops file and standardized agency
+              names and transit modes. Stops with missing coordinates or
+              duplicate IDs were removed.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">02</div>
+          <div>
+            <h3>Keep San Francisco and Santa Clara stops</h3>
+            <p>
+              Using Census county boundaries, we assigned each stop to a
+              county and kept only stops in the two study counties.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">03</div>
+          <div>
+            <h3>Attach an average speed to each stop</h3>
+            <p>
+              We matched each stop's routes to average route speeds
+              (all-day) and used the fastest route serving the stop. When a
+              route could not be matched, we used the agency's median speed.
+              BART is not in the speed data, so we used an assumed average
+              speed of 33 mph.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">04</div>
+          <div>
+            <h3>Calculate reach and combine platforms into stations</h3>
+            <p>
+              Reach is the distance a rider covers in 15 minutes at that
+              speed. Stops that share a station were combined into one
+              station record, using the best service available there.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">05</div>
+          <div>
+            <h3>Convert to a 0–1 score within each county</h3>
+            <p>
+              For each county we fit a normal curve to station reach and
+              converted each station to a percentile. Dividing by 100 gives
+              a score from 0 to 1, where 0.50 is the county average. Scores
+              compare stations within a county, not across counties.
+            </p>
+          </div>
+        </div>
       </div>
 
       <div class="visualization">
@@ -1004,7 +984,7 @@
 
     <section id="proximity">
       <div class="section-label">Proximity Metric</div>
-      <h2>How close are stations to each other?</h2>
+      <h2>How Close Are Stations to Each Other?</h2>
 
       <p class="intro">
         INTRO: One or two sentences on what this metric measures and why it
