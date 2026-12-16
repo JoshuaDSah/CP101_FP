@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dccb8fae42aab4063d582096e5603e78 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_dccb8fae42aab4063d582096e5603e78" ></div>
+        
+    
+    <div style="position:fixed; bottom:30px; right:20px; z-index:9999; background:white;
+                padding:10px 14px; border:1px solid #888; border-radius:6px;
+                font-size:12px; font-family:Arial, sans-serif; box-shadow:0 1px 4px rgba(0,0,0,.3);">
+      <div style="font-weight:bold; margin-bottom:5px;">Transit reach score</div>
+      <div style="color:#555; margin-bottom:4px;">Each circle = one station.<br>
+      Score = percentile of reach within its county.</div>
+      <div style="margin:3px 0;"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#1a9641;border:1px solid #333;margin-right:7px;vertical-align:middle;"></span>0.8 – 1.0  (strongest reach)</div><div style="margin:3px 0;"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#a6d96a;border:1px solid #333;margin-right:7px;vertical-align:middle;"></span>0.6 – 0.8</div><div style="margin:3px 0;"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffffbf;border:1px solid #333;margin-right:7px;vertical-align:middle;"></span>0.4 – 0.6</div><div style="margin:3px 0;"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#fdae61;border:1px solid #333;margin-right:7px;vertical-align:middle;"></span>0.2 – 0.4</div><div style="margin:3px 0;"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#d7191c;border:1px solid #333;margin-right:7px;vertical-align:middle;"></span>0.0 – 0.2  (weakest reach)</div>
+      <div style="margin-top:8px;padding-top:6px;border-top:1px solid #ccc;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#bbb;border:1px solid #333;vertical-align:middle;"></span> <span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#bbb;border:1px solid #333;vertical-align:middle;margin-right:6px;"></span>Larger circle = higher score</div>
+    </div>
+    
+</body>
+<script>
+    
+    
+            var map_dccb8fae42aab4063d582096e5603e78 = L.map(
+                "map_dccb8fae42aab4063d582096e5603e78",
+                {
+                    center: [37.357354617755334, -121.92765057783966],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": false,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_dccb8fae42aab4063d582096e5603e78);
+            L.control.zoom( { position: "bottomleft" } ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+
+            
+
+        
+    
+            var tile_layer_51db42bf679d56ed9ed47124f46e5be5 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_51db42bf679d56ed9ed47124f46e5be5.addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            var circle_marker_b28e27389c5f179586b7322dec250ef4 = L.circleMarker(
+                [37.36848500000005, -121.87471],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.613387510878251, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_b28e27389c5f179586b7322dec250ef4.bindTooltip(
+                `<div>
+                     Berryessa / North San Jose | BART | Tier 1 | reach 8.2 mi | score 0.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_120f139a909b2a764a8722b7a2b3cd73 = L.circleMarker(
+                [37.3487489180001, -121.86416201],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.613387510878251, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_120f139a909b2a764a8722b7a2b3cd73.bindTooltip(
+                `<div>
+                     28th Street/Littl Portugal (Future) | BART | Tier 1 | reach 8.2 mi | score 0.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2d1ffa38fd2a2a09814277d74d049784 = L.circleMarker(
+                [37.3315865700001, -121.901740117],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.613387510878251, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_2d1ffa38fd2a2a09814277d74d049784.bindTooltip(
+                `<div>
+                     Diridon BART (Future) | BART | Tier 1 | reach 8.2 mi | score 0.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73038c23670939483c23a4483f2ab151 = L.circleMarker(
+                [37.3361664930001, -121.890564002],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.613387510878251, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_73038c23670939483c23a4483f2ab151.bindTooltip(
+                `<div>
+                     Downtown San Jose BART (Future) | BART | Tier 1 | reach 8.2 mi | score 0.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0e9467f4a358730f091c7502bc4116a = L.circleMarker(
+                [37.3545834500001, -121.936408683],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.613387510878251, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_b0e9467f4a358730f091c7502bc4116a.bindTooltip(
+                `<div>
+                     Santa Clara BART (Future) | BART | Tier 1 | reach 8.2 mi | score 0.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_152bbca17adcba54dce6d29155591894 = L.circleMarker(
+                [37.350864158, -121.826954392],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.416409801108764, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_152bbca17adcba54dce6d29155591894.bindTooltip(
+                `<div>
+                     Story Road | VTA | Tier 2 | reach 3.7 mi | score 0.18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bcf51ebf42246ea9d161b34466d19fd0 = L.circleMarker(
+                [37.41335, -121.91740999999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_bcf51ebf42246ea9d161b34466d19fd0.bindTooltip(
+                `<div>
+                     Alder Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fdfb1ce4f672781a38cbecee1637c7c0 = L.circleMarker(
+                [37.358250000000055, -121.83218],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_fdfb1ce4f672781a38cbecee1637c7c0.bindTooltip(
+                `<div>
+                     Alum Rock Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a84f3c6b811e85dd0bd3168a042b8e11 = L.circleMarker(
+                [37.29966, -121.930065],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_a84f3c6b811e85dd0bd3168a042b8e11.bindTooltip(
+                `<div>
+                     Bascom Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_097a000592176e1f85b1b5fa7a4ebd54 = L.circleMarker(
+                [37.41065750000008, -121.94192],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_097a000592176e1f85b1b5fa7a4ebd54.bindTooltip(
+                `<div>
+                     Baypointe Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13e8dce93042e019cfda741933677860 = L.circleMarker(
+                [37.2529600000001, -121.84142],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_13e8dce93042e019cfda741933677860.bindTooltip(
+                `<div>
+                     Blossom Hill Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_17f4345148ca26c5c65bd3e7620c3ca9 = L.circleMarker(
+                [37.3879750000001, -121.929225],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_17f4345148ca26c5c65bd3e7620c3ca9.bindTooltip(
+                `<div>
+                     Bonaventura Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d6441d10815adf186798b63c2ff8760 = L.circleMarker(
+                [37.4116600000001, -122.01801],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_5d6441d10815adf186798b63c2ff8760.bindTooltip(
+                `<div>
+                     Borregas Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_58e7e9649cf86a78c983b1a7ad405870 = L.circleMarker(
+                [37.26694, -121.859295],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_58e7e9649cf86a78c983b1a7ad405870.bindTooltip(
+                `<div>
+                     Branham Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8ab7b8352b64f9bb46fbe84e459538b = L.circleMarker(
+                [37.38824000000005, -121.862295],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_b8ab7b8352b64f9bb46fbe84e459538b.bindTooltip(
+                `<div>
+                     Berryessa Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e0f032dd826d45591e297936277a629 = L.circleMarker(
+                [37.3274900000001, -121.893385],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_9e0f032dd826d45591e297936277a629.bindTooltip(
+                `<div>
+                     Children's Discovery Museum Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_187d5fd22c63c4f74e4b9bfa30e02d5d = L.circleMarker(
+                [37.4091600000001, -121.95228],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_187d5fd22c63c4f74e4b9bfa30e02d5d.bindTooltip(
+                `<div>
+                     Champion Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_20c50b69b5b697fc10e8616cbd7a2eec = L.circleMarker(
+                [37.4125050000001, -121.92868],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_20c50b69b5b697fc10e8616cbd7a2eec.bindTooltip(
+                `<div>
+                     Cisco Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_643c4e324050509b42242505842204bc = L.circleMarker(
+                [37.35170000000005, -121.902195],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_643c4e324050509b42242505842204bc.bindTooltip(
+                `<div>
+                     Civic Center Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1a30aa60c680f140c50403d3dafd891 = L.circleMarker(
+                [37.285690000000045, -121.94321],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_a1a30aa60c680f140c50403d3dafd891.bindTooltip(
+                `<div>
+                     Campbell Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_474a5fc98f0bc5797ff5ce5d54d05435 = L.circleMarker(
+                [37.382710000000046, -121.92527000000001],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_474a5fc98f0bc5797ff5ce5d54d05435.bindTooltip(
+                `<div>
+                     Component Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a1acd3f24936d07fc1103f88dc917d86 = L.circleMarker(
+                [37.3299900000001, -121.890145],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_a1acd3f24936d07fc1103f88dc917d86.bindTooltip(
+                `<div>
+                     Convention Center Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07d38be6a8eb59948c6ab03e0617b6c7 = L.circleMarker(
+                [37.274595, -121.863115],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_07d38be6a8eb59948c6ab03e0617b6c7.bindTooltip(
+                `<div>
+                     Capitol Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c418c38203306441f5536a1bcd2ecc0 = L.circleMarker(
+                [37.40332500000005, -121.882075],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_8c418c38203306441f5536a1bcd2ecc0.bindTooltip(
+                `<div>
+                     Cropley Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_709746f6fd7c4c5a8b757cb5e617bfd1 = L.circleMarker(
+                [37.4091550000001, -122.01144],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_709746f6fd7c4c5a8b757cb5e617bfd1.bindTooltip(
+                `<div>
+                     Crossman Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ecf0450cbe231e3db235c6f3b3e5116e = L.circleMarker(
+                [37.24262000000005, -121.802705],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_ecf0450cbe231e3db235c6f3b3e5116e.bindTooltip(
+                `<div>
+                     Cottle Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d559bcb5b83e26b908253fd36a49486 = L.circleMarker(
+                [37.2934950000001, -121.87252],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_6d559bcb5b83e26b908253fd36a49486.bindTooltip(
+                `<div>
+                     Curtner Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f6d5e1a20466051a4336447a392d81a = L.circleMarker(
+                [37.32741, -121.81091],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.416409801108764, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_0f6d5e1a20466051a4336447a392d81a.bindTooltip(
+                `<div>
+                     Eastridge Transit Center | VTA | Tier 2 | reach 3.7 mi | score 0.18
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e0a524d7e4e9f04baee61365e26c075 = L.circleMarker(
+                [37.4026800000001, -122.009095],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_9e0a524d7e4e9f04baee61365e26c075.bindTooltip(
+                `<div>
+                     Fair Oaks Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cdd53b412d4e4f3a2fbce39c9571c3f = L.circleMarker(
+                [37.3103, -121.91825],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_1cdd53b412d4e4f3a2fbce39c9571c3f.bindTooltip(
+                `<div>
+                     Fruitdale Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3376ec0e11d6fb062ba821c54415300c = L.circleMarker(
+                [37.36174, -121.90962999999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_3376ec0e11d6fb062ba821c54415300c.bindTooltip(
+                `<div>
+                     Gish Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_acf7158e1f670cc3f08229c57279edec = L.circleMarker(
+                [37.403510000000054, -121.97448499999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_acf7158e1f670cc3f08229c57279edec.bindTooltip(
+                `<div>
+                     Great America Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5fe4e2ff9470de405fdad1ac4024e7e = L.circleMarker(
+                [37.41415500000005, -121.901775],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_d5fe4e2ff9470de405fdad1ac4024e7e.bindTooltip(
+                `<div>
+                     Great Mall Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a27d438878d86a1d0a2d546cd3b69d41 = L.circleMarker(
+                [37.29387500000005, -121.936375],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_a27d438878d86a1d0a2d546cd3b69d41.bindTooltip(
+                `<div>
+                     Hamilton Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3670a7460d1e3df8ee227b52908024f4 = L.circleMarker(
+                [37.39538500000005, -121.86995999999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_3670a7460d1e3df8ee227b52908024f4.bindTooltip(
+                `<div>
+                     Hostetter Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_040fa4f66d9ad57513cbaeac08567818 = L.circleMarker(
+                [37.34526000000005, -121.89734],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_040fa4f66d9ad57513cbaeac08567818.bindTooltip(
+                `<div>
+                     Japantown/Ayer Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2aa6256be8ef785857b5cd20247f80bb = L.circleMarker(
+                [37.3754450000001, -121.919865],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_2aa6256be8ef785857b5cd20247f80bb.bindTooltip(
+                `<div>
+                     Karina Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_78da810c3a77c16d541aadf3314c395b = L.circleMarker(
+                [37.4077100000001, -121.9633],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_78da810c3a77c16d541aadf3314c395b.bindTooltip(
+                `<div>
+                     Lick Mill Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c9227add4c6ed1f42320805e8045315 = L.circleMarker(
+                [37.409725000000094, -122.02700999999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_2c9227add4c6ed1f42320805e8045315.bindTooltip(
+                `<div>
+                     Lockheed Martin Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8a6fc3fe1d926e3bac93b686b3fd0fb7 = L.circleMarker(
+                [37.36951000000005, -121.915435],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_8a6fc3fe1d926e3bac93b686b3fd0fb7.bindTooltip(
+                `<div>
+                     Metro/Airport Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea337bf5e0aa38b7b0d17df72c621c50 = L.circleMarker(
+                [37.39575000000005, -122.052085],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_ea337bf5e0aa38b7b0d17df72c621c50.bindTooltip(
+                `<div>
+                     Middlefield Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1262c3cec15d84d989053b39930c5d71 = L.circleMarker(
+                [37.371855000000096, -121.84476000000001],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_1262c3cec15d84d989053b39930c5d71.bindTooltip(
+                `<div>
+                     Mckee Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b58eade0a68c56c3d484a5560e8c730 = L.circleMarker(
+                [37.4024050000001, -122.033895],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_8b58eade0a68c56c3d484a5560e8c730.bindTooltip(
+                `<div>
+                     Moffett Park Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8f69a8edd293c217efb98dc0698af5a = L.circleMarker(
+                [37.404515000000046, -122.04957999999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_f8f69a8edd293c217efb98dc0698af5a.bindTooltip(
+                `<div>
+                     Bayshore Nasa Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ad70836b7057dc085fef3274e1c1f8b = L.circleMarker(
+                [37.25770500000005, -121.85997499999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_8ad70836b7057dc085fef3274e1c1f8b.bindTooltip(
+                `<div>
+                     Ohlone-Chynoweth Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_174de7703008b74a73b3de9a4de620f9 = L.circleMarker(
+                [37.403305000000046, -121.979365],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_174de7703008b74a73b3de9a4de620f9.bindTooltip(
+                `<div>
+                     Old Ironsides Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5e50848e9fe59fe663a33ed8938c85c = L.circleMarker(
+                [37.39490500000005, -121.93435500000001],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_b5e50848e9fe59fe663a33ed8938c85c.bindTooltip(
+                `<div>
+                     Orchard Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_138e4fc530309ba07d3e9789de7b3f34 = L.circleMarker(
+                [37.3814900000001, -121.85491],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_138e4fc530309ba07d3e9789de7b3f34.bindTooltip(
+                `<div>
+                     Penitencia Creek Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_19060d74912e0835633385e16596274e = L.circleMarker(
+                [37.31736, -121.91053],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_19060d74912e0835633385e16596274e.bindTooltip(
+                `<div>
+                     Race Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23be1432d75a56f4b01f9482bd91d53c = L.circleMarker(
+                [37.40354000000005, -121.988535],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_23be1432d75a56f4b01f9482bd91d53c.bindTooltip(
+                `<div>
+                     Reamwood Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a9366614d394c3539c60c638b7e4057 = L.circleMarker(
+                [37.40202000000005, -121.9395],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_1a9366614d394c3539c60c638b7e4057.bindTooltip(
+                `<div>
+                     River Oaks Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0039b17a4657c42dca3b1cca4527ca4 = L.circleMarker(
+                [37.330310000000054, -121.898585],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_f0039b17a4657c42dca3b1cca4527ca4.bindTooltip(
+                `<div>
+                     San Fernando Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b5cb0aab2b38be1ea8cc097852ce8d29 = L.circleMarker(
+                [37.24785000000005, -121.830945],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_b5cb0aab2b38be1ea8cc097852ce8d29.bindTooltip(
+                `<div>
+                     Snell Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e35eb5c8b08cc83bbc492b0f21f339f8 = L.circleMarker(
+                [37.311595000000096, -121.884555],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_e35eb5c8b08cc83bbc492b0f21f339f8.bindTooltip(
+                `<div>
+                     Tamien Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5541b0a9892f76c5a6d87c7d46e0b671 = L.circleMarker(
+                [37.408365, -121.94423],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_5541b0a9892f76c5a6d87c7d46e0b671.bindTooltip(
+                `<div>
+                     Tasman Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_026f74c0ffdea93b483b2ddb04756acc = L.circleMarker(
+                [37.236320000000106, -121.789315],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_026f74c0ffdea93b483b2ddb04756acc.bindTooltip(
+                `<div>
+                     Santa Teresa Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_789e8560667f8487d3370cfb44fc62e7 = L.circleMarker(
+                [37.403375, -121.99956],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_789e8560667f8487d3370cfb44fc62e7.bindTooltip(
+                `<div>
+                     Vienna Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb538b6c50044198e09958897c9309ec = L.circleMarker(
+                [37.31949500000005, -121.89002500000001],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_fb538b6c50044198e09958897c9309ec.bindTooltip(
+                `<div>
+                     Virginia Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ee121011c4afc2a484eeb3be14d63f7 = L.circleMarker(
+                [37.391985000000105, -122.05861],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_4ee121011c4afc2a484eeb3be14d63f7.bindTooltip(
+                `<div>
+                     Whisman Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df3cb005c803bac223ffcae7a43492c5 = L.circleMarker(
+                [37.27939500000005, -121.94811],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.360114950906427, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_df3cb005c803bac223ffcae7a43492c5.bindTooltip(
+                `<div>
+                     Winchester Station | VTA | Tier 2 | reach 3.6 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5460359d14db76bfa3cb714f6170c31 = L.circleMarker(
+                [37.429345, -122.141955],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_d5460359d14db76bfa3cb714f6170c31.bindTooltip(
+                `<div>
+                     California Avenue Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53dbe09d597dc7822e1a14aa44f846ec = L.circleMarker(
+                [37.370540000000005, -121.99712500000001],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_53dbe09d597dc7822e1a14aa44f846ec.bindTooltip(
+                `<div>
+                     Lawrence Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fdf57d65a1f6bef089b62b9a47b66b9 = L.circleMarker(
+                [37.3585050000001, -121.843535],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.375705846515464, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_8fdf57d65a1f6bef089b62b9a47b66b9.bindTooltip(
+                `<div>
+                     Alum Rock & Jackson | VTA | Tier 2 | reach 3.7 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f89f34607da7560c2741ca5ed227dbb = L.circleMarker(
+                [37.35279000000005, -121.85561],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d7191c", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.375705846515464, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_0f89f34607da7560c2741ca5ed227dbb.bindTooltip(
+                `<div>
+                     Alum Rock & King | VTA | Tier 2 | reach 3.7 mi | score 0.17
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94ea8db24815253f5486a5e0c8299332 = L.circleMarker(
+                [37.395120213666736, -122.07721144533333],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.75471991435087, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_94ea8db24815253f5486a5e0c8299332.bindTooltip(
+                `<div>
+                     Mountain View Station | VTA | Tier 2 | reach 4.6 mi | score 0.34
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4fe32d4ec7ad9067bb2368619868f31c = L.circleMarker(
+                [37.409287500000026, -121.890915],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.613387510878251, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_4fe32d4ec7ad9067bb2368619868f31c.bindTooltip(
+                `<div>
+                     Milpitas | BART | Tier 1 | reach 8.2 mi | score 0.95
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_032b6ee19f4bc16b7eb9e62c23ae31b9 = L.circleMarker(
+                [37.39443000000005, -122.075975],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_032b6ee19f4bc16b7eb9e62c23ae31b9.bindTooltip(
+                `<div>
+                     Mountain View Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9427fb862aafa8ab638e24a0984c7d14 = L.circleMarker(
+                [37.4434200000001, -122.16468],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_9427fb862aafa8ab638e24a0984c7d14.bindTooltip(
+                `<div>
+                     Palo Alto Caltrain Station Southbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94e6bcf29c50ac9b1baec16681a89c01 = L.circleMarker(
+                [37.3384, -121.89218],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_94e6bcf29c50ac9b1baec16681a89c01.bindTooltip(
+                `<div>
+                     Saint James Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa0c4bd383b6f44ff1e97a515203e924 = L.circleMarker(
+                [37.3383600000001, -121.89081],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_aa0c4bd383b6f44ff1e97a515203e924.bindTooltip(
+                `<div>
+                     Saint James Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2220d88c1290ab307b1e0e29ef098339 = L.circleMarker(
+                [37.3327800000001, -121.88798],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_2220d88c1290ab307b1e0e29ef098339.bindTooltip(
+                `<div>
+                     San Antonio Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_15a0ba9bfc77af0cd9ac9dc7d765835d = L.circleMarker(
+                [37.3334800000001, -121.88719],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_15a0ba9bfc77af0cd9ac9dc7d765835d.bindTooltip(
+                `<div>
+                     San Antonio Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e4cf8900fba336d7ceb681761ec2f26 = L.circleMarker(
+                [37.32893000000007, -121.90331499999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_2e4cf8900fba336d7ceb681761ec2f26.bindTooltip(
+                `<div>
+                     Diridon Station | VTA | Tier 2 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6bed3c6431fd659564154870e23f1f11 = L.circleMarker(
+                [37.353215, -121.936105],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_6bed3c6431fd659564154870e23f1f11.bindTooltip(
+                `<div>
+                     Santa Clara Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b64f64a236e5bec7b2b04e9d7518ef3f = L.circleMarker(
+                [37.33592, -121.89035],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_b64f64a236e5bec7b2b04e9d7518ef3f.bindTooltip(
+                `<div>
+                     Santa Clara Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_392c2cc28e30d3726b0fac9104a8f788 = L.circleMarker(
+                [37.3358000000001, -121.88891],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdae61", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.931188137517848, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_392c2cc28e30d3726b0fac9104a8f788.bindTooltip(
+                `<div>
+                     Santa Clara Station | VTA | Tier 2 | reach 4.7 mi | score 0.37
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c0ffaf4cac7250c393b1a552d109739 = L.circleMarker(
+                [37.4072850000001, -122.10705999999999],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_1c0ffaf4cac7250c393b1a552d109739.bindTooltip(
+                `<div>
+                     San Antonio Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c96db3fed1a9fc51831e2bf7f79f2ec = L.circleMarker(
+                [37.37885500000005, -122.031395],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_2c96db3fed1a9fc51831e2bf7f79f2ec.bindTooltip(
+                `<div>
+                     Sunnyvale Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b2cc4e4d8f25303734b4fbc713caa42 = L.circleMarker(
+                [37.31174500000005, -121.88386],
+                {"bubblingMouseEvents": true, "color": "#333", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1a9641", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.894128363300378, "stroke": true, "weight": 0.6}
+            ).addTo(map_dccb8fae42aab4063d582096e5603e78);
+        
+    
+            circle_marker_9b2cc4e4d8f25303734b4fbc713caa42.bindTooltip(
+                `<div>
+                     Tamien Caltrain Station Northbound | Caltrain | Tier 1 | reach 9.2 mi | score 0.99
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
