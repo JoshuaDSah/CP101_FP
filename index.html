@@ -458,6 +458,34 @@
       font-size: 13px;
     }
 
+        /* REFERENCES */
+    .reference-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+    }
+
+    .reference-list li {
+      padding-left: 28px;
+      text-indent: -28px;       /* hanging indent, standard for reference lists */
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: #505854;
+      overflow-wrap: anywhere;  /* stops long URLs from overflowing on phones */
+    }
+
+    .source-list {
+      padding-left: 21px;
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: #505854;
+    }
+
+    .source-list li {
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
     /* FOOTER */
     footer {
       background: var(--dark-green);
@@ -558,10 +586,11 @@
           <a href="#route-density">Route Density</a>
         </div>
       </div>
-      <a href="#suitability analysis">Suitability Analysis</a>
+      <a href="#suitability-analysis">Suitability Analysis</a>
       <a href="#findings">Findings</a>
       <a href="#limitations">Reflections</a>
       <a href="#reproducibility">Reproducibility</a>
+      <a href="#sources">Sources</a>
     </div>
   </nav>
 
@@ -672,7 +701,7 @@
       </p>
 
       <div class="note">
-        <strong>Scale of analysis:</strong> Our results are subject to the
+        <strong>Scale of Analysis:</strong> Our results are subject to the
         Modifiable Areal Unit Problem (MAUP): they may differ depending on
         the spatial scale and boundaries used. A larger unit than census
         block groups could hide local differences in our metrics, and block
@@ -683,7 +712,7 @@
       </div>
 
       <div class="card" style="margin-top: 24px;">
-        <h3>Preliminary result</h3>
+        <h3>Preliminary Result</h3>
         <p>
           Our suitability map shows that the greatest opportunities for new
           TOD zones are in Santa Clara County, where several census block
@@ -1395,53 +1424,167 @@
       </div>
     </section>
 
-    <!-- RECOMMENDATIONS -->
+        <!-- SUITABILITY ANALYSIS -->
 
-    <section id="recommendations">
-      <div class="section-label">Recommendations</div>
-      <h2>Where should future development be prioritized?</h2>
+    <section id="suitability-analysis">
+      <div class="section-label">Suitability Analysis</div>
+      <h2>Where is TOD Most Suitable?</h2>
 
-      <p>
-        Our goal is to identify locations where future housing development
-        could be supported by existing transit, as well as locations where
-        improvements to transit service may be needed first.
+      <p class="intro">
+        To answer our research question, we combined our three metrics
+        (route density, transit reach, and housing capacity) into a
+        suitability analysis. Higher scores mark places where new TOD zones
+        would be best supported by both existing transit and potential
+        housing growth.
       </p>
 
-      <div class="recommendation-grid">
-        <div class="recommendation-card">
-          <h3>Tier 1 opportunities</h3>
-          <p>
-            Identify areas that meet the official SB 79 Tier 1 transit
-            eligibility requirements and have potential for additional
-            housing development.
-          </p>
+      <h3 style="margin-top: 30px;">Methodology</h3>
+
+      <p>
+        We first scored each metric individually on a scale of 0 to 1. To
+        make the metrics easier to compare when building the suitability
+        map, we then converted each of them to a scale of 0 to 100.
+      </p>
+
+      <div class="method-list">
+        <div class="method-item">
+          <div class="method-number">01</div>
+          <div>
+            <h3>Route Density Score</h3>
+            <p>
+              Route density score was weighted 40% on heavy rail density,
+              35% on light rail density, and 25% on bus rail density. Heavy
+              rail had the highest weight as heavy rail tends to have the
+              highest rider capacity and regional connectivity. Light rail
+              was weighted over buses due to better connectivity.
+            </p>
+          </div>
         </div>
 
-        <div class="recommendation-card">
-          <h3>Tier 2 opportunities</h3>
-          <p>
-            Identify areas that meet the official SB 79 Tier 2 transit
-            eligibility requirements and have housing development capacity.
-          </p>
+        <div class="method-item">
+          <div class="method-number">02</div>
+          <div>
+            <h3>Transit Reach Score</h3>
+            <p>
+              Reach score is based on a normal curve of transit reach and
+              divided by 100, where 0.5 is the county average.
+            </p>
+          </div>
         </div>
 
-        <div class="recommendation-card">
-          <h3>Transit investment opportunities</h3>
-          <p>
-            Identify areas with housing capacity and strong bus route
-            coverage but limited qualifying rail or other transit service.
-            These locations may benefit from improvements in transit
-            frequency, speed, or connectivity.
-          </p>
+        <div class="method-item">
+          <div class="method-number">03</div>
+          <div>
+            <h3>Housing Capacity Score</h3>
+            <p>
+              Housing score was computed by evenly weighting the pure net
+              housing capacity increase with the housing capacity efficiency
+              score (net housing unit increase divided by acreage). Assuming
+              a middle average of a ¼ mile zone for TOD, we calculated the
+              potential housing increases under both Tier 1 and Tier 2
+              assumptions, with the DUA (Density Unit Acreage) and FAR
+              (Floor Area Ratio) adjusted for each scenario. We computed the
+              baseline capacity by multiplying the max DUA zoned by the
+              acreage of the parcel, and subtracted it from the TOD
+              assumptions to find the net increase. For each parcel, we then
+              calculated percentiles for both the net capacity increase and
+              the efficiency increase, multiplied each by 0.5, and added them
+              together to create the final score.
+            </p>
+          </div>
         </div>
       </div>
 
-      <p style="margin-top: 25px;">
-        By considering housing capacity alongside transit quality, we aim
-        to distinguish locations that can support development with existing
-        transit from locations where additional transit investment may be
-        needed.
+      <div class="visualization">
+        <h3>Figure 1 · Interactive suitability map</h3>
+        <iframe class="map-frame"
+                src="visualizations/interactive_suitability_map.html"
+                title="Interactive map of TOD suitability for San Francisco and Santa Clara Counties"
+                loading="lazy"></iframe>
+        <p class="visualization-caption">
+          Interactive suitability map for San Francisco and Santa Clara
+          Counties.
+          <a href="visualizations/interactive_suitability_map.html" target="_blank" rel="noopener">Open in a new tab</a>.
+        </p>
+      </div>
+    </section>
+
+        <!-- FINDINGS -->
+
+    <section id="findings">
+      <div class="section-label">Findings</div>
+      <h2>What the Suitability Analysis Shows</h2>
+
+      <p class="intro">
+        Across all layers of our suitability analysis, San Francisco County
+        would on average benefit more from a new transit stop and TOD, mainly
+        because of its higher transit route density score. The most promising
+        places for new development, however, are in eastern Santa Clara
+        County.
       </p>
+
+      <div class="three-column">
+        <div class="stat-card">
+          <div class="number">28.67 vs. 6.36</div>
+          <p>Average route density score, San Francisco vs. Santa Clara County.</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="number">40.6 vs. 5.4</div>
+          <p>Median net housing capacity increase (units) under a Tier 1 stop, Santa Clara vs. San Francisco.</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="number">27.7 vs. 3.8</div>
+          <p>Median net housing capacity increase (units) under a Tier 2 stop, Santa Clara vs. San Francisco.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 36px;">San Francisco County</h3>
+
+      <p>
+        San Francisco scores highest on average, and the map as a whole makes
+        it look like the obvious choice for new development. However, much of
+        the county is already served by well-established mass transit stops,
+        both Tier 1 and Tier 2, so a new stop would add less.
+      </p>
+
+      <h3 style="margin-top: 28px;">Santa Clara County</h3>
+
+      <p>
+        Santa Clara County has only three main transit routes, which connect
+        many of the private offices in Mountain View, Sunnyvale, and San Jose
+        but leave most of the large county without mass transit. With all
+        layers enabled, the east side of the county appears to be the best
+        place for new development. Cities there, including Cupertino,
+        Saratoga, and Los Gatos, have many single-family homes that would see
+        a large increase in housing capacity from SB 79-enabled TOD.
+      </p>
+
+      <p>
+        The median net housing capacity increase supports this. Under a Tier 1
+        stop, Santa Clara County has a median increase of 40.6 net units,
+        compared with 5.4 in San Francisco. Under a Tier 2 stop, the median
+        is 27.7 net units in Santa Clara County and 3.8 in San Francisco.
+        New stops in these areas would also not be directly connected to
+        existing routes, but they would be close enough to join an extensive
+        public transportation network.
+      </p>
+
+      <div class="visualization">
+        <h3>Explore the Suitability Map</h3>
+        <p class="visualization-caption" style="margin-top: 0;">
+          See the layers behind these results in the
+          <a href="#suitability">interactive suitability map</a>.
+        </p>
+      </div>
+
+      <div class="note">
+        <strong>Implementation challenges:</strong> In practice, building in
+        these areas could be difficult. The cities mentioned are wealthy and
+        have previously resisted adding public transportation infrastructure
+        to their neighborhoods.
+      </div>
     </section>
 
         <!-- LIMITATIONS AND FUTURE WORK -->
@@ -1592,6 +1735,94 @@
           the GitHub Pages website.
         </p>
       </div>
+    </section>
+
+        <!-- REFERENCES -->
+
+    <section id="sources">
+      <div class="section-label">Sources</div>
+      <h2>References and Data Sources</h2>
+
+      <h3 style="margin-top: 24px;">References</h3>
+
+      <ul class="reference-list">
+        <li>
+          Association of Bay Area Governments, Metropolitan Transportation
+          Commission, &amp; Technical Assistance for Local Planning: Housing.
+          (2026). Senate Bill 79 (2025) Summary. In Association of Bay Area
+          Governments. Association of Bay Area Governments.
+          <a href="https://abag.ca.gov/sites/default/files/documents/2026-07/SB79-Summary-07172026.pdf?cb=e5ba5b2c" target="_blank" rel="noopener noreferrer">https://abag.ca.gov/sites/default/files/documents/2026-07/SB79-Summary-07172026.pdf?cb=e5ba5b2c</a>
+        </li>
+
+        <li>
+          Hand, David J. (2020). Classifying Dark Data: A Route through the
+          Maze. In <em>Dark Data: Why What You Don’t Know Matters</em>
+          (pp. 291–306). Princeton University Press.
+          <a href="https://doi.org/10.2307/j.ctvmd85db.13" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/j.ctvmd85db.13</a>
+        </li>
+
+        <li>
+          Office of Scott Wiener. (2025, March 14). Senator Wiener Announces
+          Major Legislation to Build Homes Near Public Transit to Improve
+          Affordability in California. California State Senate. Senator Scott
+          Wiener.
+          <a href="https://sd11.senate.ca.gov/news/senator-wiener-announces-major-legislation-build-homes-near-public-transit-improve" target="_blank" rel="noopener noreferrer">https://sd11.senate.ca.gov/news/senator-wiener-announces-major-legislation-build-homes-near-public-transit-improve</a>
+        </li>
+      </ul>
+
+      <h3 style="margin-top: 36px;">Data Sources</h3>
+
+      <ul class="source-list">
+        <li>
+          <strong>California_Transit_Routes</strong> shapefile, California
+          State Geoportal.
+          <a href="https://gis.data.ca.gov/datasets/dd7cb74665a14859a59b8c31d3bc5a3e_0/about" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>bay_area_counties_polygons</strong> shapefile, MTC Open Data
+          Catalog.
+          <a href="https://opendata.mtc.ca.gov/datasets/MTC::san-francisco-bay-region-counties/about" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>tl_2026_06_bg</strong> block group shapefiles, US Census
+          Bureau.
+          <a href="https://www.census.gov/cgi-bin/geo/shapefiles/index.php?year=2026&amp;layergroup=Block+Groups" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>mtc_sb79_tod_zones.geojson</strong>, MTC Open Data Catalog.
+          <a href="https://opendata.mtc.ca.gov/datasets/MTC::senate-bill-79-transit-oriented-development-zones/about" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>sf_parcels.geojson</strong>, DataSF Open Data Portal.
+          <a href="https://data.sf.gov/Geographic-Locations-and-Boundaries/Map-of-Parcels-Active/5k2u-hdaw" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>sf_future_resParcels.xlsx</strong>, MTC Bay Area Housing and
+          Land Use Viewer.
+          <a href="https://housing.abag.ca.gov/data" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>sc_parcels.geojson</strong>, County of Santa Clara Open Data
+          Portal.
+          <a href="https://data.sccgov.org/dataset/Parcels/h53q-4i8r" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>sc_future_resParcels.xlsx</strong>, MTC Bay Area Housing and
+          Land Use Viewer.
+          <a href="https://housing.abag.ca.gov/data" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>avg_transit_speeds_by_route_tod.csv</strong>, California
+          Open Data Portal.
+          <a href="https://data.ca.gov/@caltrans/average-transit-speeds-by-route" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+        <li>
+          <strong>ACSDT5Y2024.B01003-Data.csv</strong>, US Census Bureau. ACS
+          2024 5-Year Detailed Estimates, Table B01003, filtered to block
+          groups within San Francisco County and Santa Clara County.
+          <a href="https://data.census.gov/table/ACSDT5Y2024.B01003?q=Population+Total&amp;g=050XX00US06075$1500000,06085$1500000" target="_blank" rel="noopener noreferrer">Link</a>
+        </li>
+      </ul>
     </section>
 
   </main>
