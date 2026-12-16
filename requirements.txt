@@ -8,3 +8,5 @@ numpy
 folium
 branca
 IPython
+seaborn
+regex
