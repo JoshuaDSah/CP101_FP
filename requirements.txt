@@ -10,3 +10,4 @@ branca
 IPython
 seaborn
 scipy
+mapclassify
