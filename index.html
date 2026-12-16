@@ -839,17 +839,69 @@
         <strong>Reach (miles)</strong> = average transit speed (mph) × 15 minutes ÷ 60
       </div>
 
-      <h3 style="margin-top: 30px;">Methodology</h3>
+          <!-- DATA CLEANING -->
+      <h3 style="margin-top: 30px;">Data Cleaning</h3>
+
+      <p>
+        We started from the MTC TOD stops file ({797} stop records, which
+        combine into {446} stations across the Bay Area) and prepared it for
+        analysis with the following steps.
+      </p>
+
+      <div class="card">
+        <ul class="data-list">
+          <li>
+            <strong>Standardized agency names.</strong> The same agency
+            appeared under different labels (for example "BA", "BART" and
+            "Bay Area Rapid Transit", or "CT" and "Caltrain"), so we combined
+            them into one consistent name for each.
+          </li>
+          <li>
+            <strong>Filled in missing transit modes.</strong> A small number
+            of stops had no transit mode. We assigned BART stops as heavy
+            rail and Caltrain stops as commuter rail. Where a stop listed
+            more than one mode, we used the first as its primary mode.
+          </li>
+          <li>
+            <strong>Fixed placeholder values.</strong> One stop had a tier
+            value of "0", which we treated as missing rather than as a real tier.
+          </li>
+          <li>
+            <strong>Checked for gaps and duplicates.</strong> We confirmed
+            every stop had coordinates and removed duplicate stop IDs.
+          </li>
+          <li>
+            <strong>Kept only our two counties.</strong> Using Census county
+            boundaries, we assigned each stop to a county and removed stops
+            outside San Francisco and Santa Clara Counties (for example AC
+            Transit stops in Alameda County).
+          </li>
+        </ul>
+      </div>
+
+      <!-- METHODOLOGY -->
+      <h3 style="margin-top: 36px;">Methodology</h3>
+
+      <p>
+        With the cleaned stops, we measured how far a rider can travel from
+        each station and turned that into a score.
+      </p>
+
+      <div class="formula">
+        <strong>Reach (miles)</strong> = average transit speed (mph) × 15 minutes ÷ 60
+      </div>
 
       <div class="method-list">
         <div class="method-item">
           <div class="method-number">01</div>
           <div>
-            <h3>Clean the stop data</h3>
+            <h3>Attach an average speed to each stop</h3>
             <p>
-              We started from the MTC TOD stops file and standardized agency
-              names and transit modes. Stops with missing coordinates or
-              duplicate IDs were removed.
+              We matched each stop's routes to average all-day route speeds
+              and used the fastest route serving the stop. When a route
+              could not be matched, we used the agency's median speed. BART
+              is not in the speed data, so we used an assumed average speed
+              of 33 mph.
             </p>
           </div>
         </div>
@@ -857,42 +909,18 @@
         <div class="method-item">
           <div class="method-number">02</div>
           <div>
-            <h3>Keep San Francisco and Santa Clara stops</h3>
+            <h3>Calculate reach and combine platforms into stations</h3>
             <p>
-              Using Census county boundaries, we assigned each stop to a
-              county and kept only stops in the two study counties.
+              Reach is the distance a rider covers in 15 minutes at that
+              speed. Stops that share a station were combined into one
+              record using the best service available there, which gives
+              us {about 350} stations to score.
             </p>
           </div>
         </div>
 
         <div class="method-item">
           <div class="method-number">03</div>
-          <div>
-            <h3>Attach an average speed to each stop</h3>
-            <p>
-              We matched each stop's routes to average route speeds
-              (all-day) and used the fastest route serving the stop. When a
-              route could not be matched, we used the agency's median speed.
-              BART is not in the speed data, so we used an assumed average
-              speed of 33 mph.
-            </p>
-          </div>
-        </div>
-
-        <div class="method-item">
-          <div class="method-number">04</div>
-          <div>
-            <h3>Calculate reach and combine platforms into stations</h3>
-            <p>
-              Reach is the distance a rider covers in 15 minutes at that
-              speed. Stops that share a station were combined into one
-              station record, using the best service available there.
-            </p>
-          </div>
-        </div>
-
-        <div class="method-item">
-          <div class="method-number">05</div>
           <div>
             <h3>Convert to a 0–1 score within each county</h3>
             <p>
