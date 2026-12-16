@@ -764,7 +764,7 @@
 
     <section id="housing-capacity">
       <div class="section-label">Housing Capacity Metric</div>
-      <h2>How much more housing could SB 79 allow?</h2>
+      <h2>How Much More Housing Could SB 79 Allow?</h2>
 
       <p class="intro">
         This metric estimates how many additional homes each parcel inside
@@ -892,31 +892,50 @@
         </div>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="number">XX</div>
-          <p>STAT DESCRIPTION for San Francisco.</p>
+            <div class="visualization">
+        <h3>Figure 1 · Net capacity gain under SB 79</h3>
+        <div class="figure-pair">
+          <img src="visualizations/tier1HousingKDE.png"
+               alt="KDE histogram of Tier 1 net housing capacity gain per parcel in San Francisco and Santa Clara counties, on a signed-log scale">
+          <img src="visualizations/tier2HousingKDE.png"
+               alt="KDE histogram of Tier 2 net housing capacity gain per parcel in San Francisco and Santa Clara counties, on a signed-log scale">
         </div>
-        <div class="stat-card">
-          <div class="number">XX</div>
-          <p>STAT DESCRIPTION for Santa Clara County.</p>
-        </div>
+        <p class="visualization-caption">
+          <strong>Left: Tier 1 · Right: Tier 2.</strong> Distribution of each
+          parcel's net gain in housing capacity (SB 79 capacity minus current
+          estimated capacity). We limited each plot to the 1st–99th
+          percentiles, but the mean and median for Santa Clara County still
+          fell off the x-axis, showing a distribution heavily skewed to the
+          right. We used a signed-log scale so the averages fit while the
+          negative values were preserved. On average, parcels in Santa Clara
+          would gain more housing capacity from SB 79 development, suggesting
+          that a new SB 79-eligible transit stop could add more capacity there
+          than in San Francisco, at least in terms of housing capacity in TOD
+          zones.
+        </p>
       </div>
 
       <div class="visualization">
-        <h3>Figure 1 · FIGURE TITLE</h3>
-        <div class="chart-placeholder">
-          <p>Image or chart goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
+        <h3>Figure 2 · Net capacity gain (efficiency view)</h3>
+        <div class="figure-pair">
+          <img src="visualizations/Efficiencytier1HousingKDE.png"
+               alt="KDE histogram of Tier 1 net housing capacity gain efficiency in San Francisco and Santa Clara counties, on a signed-log scale">
+          <img src="visualizations/Efficiencytier2HousingKDE.png"
+               alt="KDE histogram of Tier 2 net housing capacity gain efficiency in San Francisco and Santa Clara counties, on a signed-log scale">
         </div>
-        <p class="visualization-caption">CAPTION: What does this figure show?</p>
-      </div>
-
-      <div class="visualization">
-        <h3>Figure 2 · FIGURE TITLE</h3>
-        <div class="map-placeholder">
-          <p>Map goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
-        </div>
-        <p class="visualization-caption">CAPTION: What does this map show?</p>
+        <p class="visualization-caption">
+          <strong>Left: Tier 1 · Right: Tier 2.</strong> The medians for both
+          counties were positive and close together (80.9 housing units per
+          parcel in San Francisco and 86.5 in Santa Clara), but the shapes
+          differed. San Francisco's gains clustered tightly around its median,
+          while Santa Clara's were more spread out, with a long tail of
+          negative values that skewed it to the left. We used a signed-log
+          scale to fit the wide range of values while preserving the negative
+          ones. The typical (median) parcel in Santa Clara would gain slightly
+          more capacity than in San Francisco, suggesting a new SB 79-eligible
+          Tier 1 stop could add somewhat more capacity per parcel in Santa
+          Clara, at least within the quarter-mile zone.
+        </p>
       </div>
 
       <div class="note">
