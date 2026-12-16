@@ -555,12 +555,12 @@
         <div class="dropdown-menu">
           <a href="#housing-capacity">Housing Capacity</a>
           <a href="#transit-reach">Transit Reach</a>
-          <a href="#proximity">Proximity</a>
+          <a href="#route-density">Route Density</a>
         </div>
       </div>
       <a href="#suitability analysis">Suitability Analysis</a>
       <a href="#findings">Findings</a>
-      <a href="#recommendations">Recommendations</a>
+      <a href="#limitations">Reflections</a>
       <a href="#reproducibility">Reproducibility</a>
     </div>
   </nav>
@@ -1390,31 +1390,107 @@
       </p>
     </section>
 
-    <!-- LIMITATIONS -->
+        <!-- LIMITATIONS AND FUTURE WORK -->
 
     <section id="limitations">
-      <div class="section-label">Limitations</div>
+      <div class="section-label">Limitations & Future Work</div>
       <h2>Limitations and Future Work</h2>
 
-      <p>
-        Our analysis depends on the availability and consistency of
-        parcel, housing, and transit data across both counties. Differences
-        in data coverage, particularly for planned housing sites in
-        Santa Clara County, may affect the comparison.
+      <p class="intro">
+        One key limitation of our project is how recently SB 79 took effect.
+        Because the policy is so new, our data cannot yet show how it affects
+        each county's transit and housing as a whole.
       </p>
 
-      <p>
-        Route density also does not capture every aspect of transit
-        accessibility. A high number of routes does not necessarily mean
-        that service is frequent, fast, or well-connected. For this reason,
-        we also consider service frequency, speed, and connectivity.
-      </p>
+      <h3 style="margin-top: 36px;">Dark data in our analysis</h3>
 
       <p>
-        Future work could incorporate additional factors such as housing
-        affordability, displacement risk, population density, and the cost
-        of expanding transit service. These factors would provide a more
-        complete picture of where TOD could be most beneficial.
+        Dark data is data that is missing, hidden, or not measured in the way
+        we assume. The following are the types of dark data described by
+        David Hand (2020) that are present in our project and may bias or
+        limit our findings.
+      </p>
+
+      <div class="two-column">
+        <div class="card">
+          <h3>Data we don't know are missing</h3>
+          <p>
+            The inner joins used to clean the housing capacity data drop any
+            record that does not match on <code>blklot</code> and
+            <code>mapblklot</code>. Any planned zoning site with no matching
+            GeoJSON parcel is not recorded, so we cannot tell how many sites
+            were lost.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Missing what matters</h3>
+          <p>
+            Transit route density counts the routes in an area, but not the
+            factors that determine whether those routes can support the
+            growth that new housing would bring. Normalizing by total
+            population also hides differences in how much residents depend
+            on transit.
+          </p>
+          <p>
+            Block groups with landmarks or job centers that many routes
+            serve may have a small population, which can inflate route
+            density per 1,000 residents.
+          </p>
+          <p>
+            Our estimated parcel capacity is the maximum density times acres.
+            It does not reflect whether housing will actually be built, and
+            has no variable for feasibility, cost, or setback limits.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Definitions of data</h3>
+          <p>
+            Route density divides the number of transit routes in a region by
+            its area in square miles. The normalized version divides the
+            number of routes by the region's total population. Neither
+            accounts for how much each route is used or how accessible it is.
+          </p>
+          <p>
+            In the housing capacity cleaning, <code>blklot</code> (a unit),
+            <code>mapblklot</code> (a building footprint) and APN (a parcel)
+            mean different things, so findings built from them are not
+            exactly comparable.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Summaries of data</h3>
+          <p>
+            Each census block group is assigned a single value for each of
+            our metrics and for the total suitability score. This can hide
+            local variation within a block group.
+          </p>
+
+          <h3 style="margin-top: 18px;">Extrapolating beyond our data</h3>
+          <p>
+            Our analysis is based on current transit infrastructure and
+            population data. We assume this infrastructure can support the
+            population and ridership growth that new housing would bring,
+            which may bias our findings.
+          </p>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 36px;">Future work</h3>
+
+      <p>
+        Future work could include additional factors such as housing
+        affordability, displacement risk, resident income, transit dependency
+        among residents, and the cost of expanding transit service. These
+        factors would give a more complete picture of where TOD could be most
+        beneficial.
+      </p>
+
+      <p class="visualization-caption" style="margin-top: 28px;">
+        Hand, D. J. (2020). <em>Dark Data: Why What You Don't Know Matters.</em>
+        Princeton University Press.
       </p>
     </section>
 
