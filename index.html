@@ -77,6 +77,40 @@
 
     .nav-links a:hover { color: var(--green); }
 
+    /* DROPDOWN */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 190px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 6px 0;
+      z-index: 200;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 9px 16px;
+      font-size: 12px;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--light-green);
+    }
+
     /* PAGE WIDTH AND SECTION SPACING */
     .container {
       width: min(88%, 1120px);
@@ -433,6 +467,19 @@
 
     /* RESPONSIVE LAYOUT */
     @media (max-width: 900px) {
+      .dropdown-menu {
+        display: block;
+        position: static;
+        border: 0;
+        box-shadow: none;
+        background: transparent;
+        padding: 0 0 0 12px;
+      }
+
+      .dropdown-menu a {
+        padding: 4px 0;
+      }
+      
       nav {
         align-items: flex-start;
         flex-direction: column;
@@ -495,7 +542,14 @@
     <div class="nav-links">
       <a href="#overview">Overview</a>
       <a href="#data">Data & Methods</a>
-      <a href="#metrics">Metrics</a>
+      <div class="dropdown">
+      <a href="#metrics" class="dropdown-toggle">Metrics ▾</a>
+        <div class="dropdown-menu">
+          <a href="#housing-capacity">Housing Capacity</a>
+          <a href="#transit-reach">Transit Reach</a>
+          <a href="#proximity">Proximity</a>
+        </div>
+      </div>
       <a href="#suitability analysis">Suitability Analysis</a>
       <a href="#findings">Findings</a>
       <a href="#recommendations">Recommendations</a>
@@ -781,7 +835,70 @@
         combines them.
       </div>
     </section>
-        <!-- TRANSIT REACH METRIC -->
+        
+    <!-- HOUSING CAPACITY METRIC -->
+
+    <section id="housing-capacity">
+      <div class="section-label">Housing Capacity Metric</div>
+      <h2>TITLE: How much housing could be added?</h2>
+
+      <p class="intro">
+        INTRO: One or two sentences on what this metric measures and why it
+        matters for TOD.
+      </p>
+
+      <div class="three-column">
+        <div class="card">
+          <div class="card-number">STEP 01</div>
+          <h3>STEP TITLE</h3>
+          <p>Describe how the data was cleaned.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">STEP 02</div>
+          <h3>STEP TITLE</h3>
+          <p>Describe how capacity was calculated.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">STEP 03</div>
+          <h3>STEP TITLE</h3>
+          <p>Describe how it was converted into a score.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="number">XX</div>
+          <p>STAT DESCRIPTION for San Francisco.</p>
+        </div>
+        <div class="stat-card">
+          <div class="number">XX</div>
+          <p>STAT DESCRIPTION for Santa Clara County.</p>
+        </div>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 1 · FIGURE TITLE</h3>
+        <div class="chart-placeholder">
+          <p>Image or chart goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
+        </div>
+        <p class="visualization-caption">CAPTION: What does this figure show?</p>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 2 · FIGURE TITLE</h3>
+        <div class="map-placeholder">
+          <p>Map goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
+        </div>
+        <p class="visualization-caption">CAPTION: What does this map show?</p>
+      </div>
+
+      <div class="note">
+        <strong>Limitations:</strong> LIMITATIONS of this metric (data gaps, assumptions).
+      </div>
+    </section>
+    
+    
+    <!-- TRANSIT REACH METRIC -->
 
     <section id="transit-reach">
       <div class="section-label">Transit Reach Metric</div>
@@ -870,6 +987,67 @@
         TOD stops rather than every stop in each county. The reach score is
         combined with housing capacity and proximity to other stations to
         build the final suitability map.
+      </div>
+    </section>
+
+    <!-- PROXIMITY TO OTHER STATIONS METRIC -->
+
+    <section id="proximity">
+      <div class="section-label">Proximity Metric</div>
+      <h2>TITLE: How close are stations to each other?</h2>
+
+      <p class="intro">
+        INTRO: One or two sentences on what this metric measures and why it
+        matters for TOD.
+      </p>
+
+      <div class="three-column">
+        <div class="card">
+          <div class="card-number">STEP 01</div>
+          <h3>STEP TITLE</h3>
+          <p>Describe how the data was cleaned.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">STEP 02</div>
+          <h3>STEP TITLE</h3>
+          <p>Describe how proximity was measured.</p>
+        </div>
+        <div class="card">
+          <div class="card-number">STEP 03</div>
+          <h3>STEP TITLE</h3>
+          <p>Describe how it was converted into a score.</p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="number">XX</div>
+          <p>STAT DESCRIPTION for San Francisco.</p>
+        </div>
+        <div class="stat-card">
+          <div class="number">XX</div>
+          <p>STAT DESCRIPTION for Santa Clara County.</p>
+        </div>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 1 · FIGURE TITLE</h3>
+        <div class="chart-placeholder">
+          <p>Image or chart goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
+        </div>
+        <p class="visualization-caption">CAPTION: What does this figure show?</p>
+      </div>
+
+      <div class="visualization">
+        <h3>Figure 2 · FIGURE TITLE</h3>
+        <div class="map-placeholder">
+          <p>Map goes here.<br>Replace this box with an &lt;img&gt; or &lt;iframe&gt;.</p>
+        </div>
+        <p class="visualization-caption">CAPTION: What does this map show?</p>
+      </div>
+
+      <div class="note">
+        <strong>Limitations:</strong> LIMITATIONS of this metric (data gaps, assumptions).
       </div>
     </section>
 
