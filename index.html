@@ -262,9 +262,7 @@
 
     .note p:last-child { margin-bottom: 0; }
 
-    /* INTERACTIVE MAPS AND CHARTS */
-    <a href="#transit-reach">Transit Reach</a>
-    
+        /* INTERACTIVE MAPS AND CHARTS */
     .visualization {
       background: white;
       border: 1px solid var(--border);
@@ -285,10 +283,46 @@
     .visualization .chart-frame { height: 440px; }
     .visualization .map-frame { height: 560px; }
 
+    /* NEW: controls image size */
+    .visualization img {
+      display: block;
+      width: 100%;
+      max-width: 640px;      /* make this smaller for smaller images, e.g. 500px */
+      height: auto;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: white;
+    }
+
+    /* NEW: for the two side-by-side maps */
+    .figure-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .figure-pair img { max-width: 100%; }
+
+    /* NEW: the reach formula box */
+    .formula {
+      background: white;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 4px;
+      padding: 16px 22px;
+      margin: 22px 0;
+      font-size: 17px;
+      color: var(--dark-green);
+    }
+
     .visualization-caption {
       font-size: 13px;
       color: var(--gray);
-      margin: 12px 0 0;
+      margin: 12px auto 0;
+      max-width: 640px;      /* keeps captions the same width as the images */
     }
 
     .chart-placeholder,
@@ -769,19 +803,29 @@
         </p>
       </div>
 
-      <div class="visualization">
+            <div class="visualization">
         <h3>Figure 2 · Reach percentile by station</h3>
+
         <div class="figure-pair">
-          <img src="visualizations/map_san_francisco.html"
-               alt="Map of San Francisco stations colored by transit reach percentile">
-          <img src="visualizations/map_santa_clara.html"
-               alt="Map of Santa Clara County stations colored by transit reach percentile">
+          <iframe class="map-frame"
+                  src="visualizations/map_san_francisco.html"
+                  title="Interactive map of San Francisco transit reach"
+                  loading="lazy"></iframe>
+
+          <iframe class="map-frame"
+                  src="visualizations/map_santa_clara.html"
+                  title="Interactive map of Santa Clara County transit reach"
+                  loading="lazy"></iframe>
         </div>
+
         <p class="visualization-caption">
           Each circle is one station. Green and larger circles indicate
-          stronger reach. Percentiles are calculated within each county, so
-          colors compare a station with others in the same county, not
-          across the two counties.
+          stronger reach. Hover over a circle to see the station, agency,
+          reach in miles, and score. Percentiles are calculated within each
+          county, so colors compare a station with others in the same county,
+          not across the two counties.
+          <a href="visualizations/map_san_francisco.html" target="_blank" rel="noopener">Open San Francisco map</a> ·
+          <a href="visualizations/map_santa_clara.html" target="_blank" rel="noopener">Open Santa Clara map</a>
         </p>
       </div>
 
